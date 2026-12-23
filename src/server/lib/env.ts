@@ -22,11 +22,24 @@ export type Env = z.infer<typeof envSchema>
 
 let cachedEnv: Env | null = null
 
+function resolveDefaultAuthUrl(): string {
+  const vercelHost =
+    process.env.VERCEL_ENV === 'production'
+      ? process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+      : process.env.VERCEL_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL
+  return vercelHost ? `https://${vercelHost}` : 'http://localhost:3000'
+}
+
 export function getEnv(): Env {
   if (cachedEnv) {
     return cachedEnv
   }
-  const parsed = envSchema.safeParse(process.env)
+  const rawEnv = {
+    ...process.env,
+    DATABASE_URL: process.env.DATABASE_URL || process.env.POSTGRES_URL,
+    BETTER_AUTH_URL: process.env.BETTER_AUTH_URL || resolveDefaultAuthUrl(),
+  }
+  const parsed = envSchema.safeParse(rawEnv)
   if (!parsed.success) {
     const formatted = parsed.error.issues
       .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
@@ -38,8 +51,24 @@ export function getEnv(): Env {
 }
 
 export function getAllowedOrigins(): string[] {
-  return getEnv()
-    .CORS_ALLOWED_ORIGINS.split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean)
+  const env = getEnv()
+  const origins = new Set(
+    env.CORS_ALLOWED_ORIGINS.split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  )
+
+  try {
+    origins.add(new URL(env.BETTER_AUTH_URL).origin)
+  } catch {
+    // Ignore malformed fallback URL
+  }
+
+  for (const host of [process.env.VERCEL_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]) {
+    if (host) {
+      origins.add(`https://${host}`)
+    }
+  }
+
+  return Array.from(origins)
 }

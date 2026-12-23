@@ -7,11 +7,17 @@ import * as schema from './schema'
 const env = getEnv()
 
 const connectionString = env.NODE_ENV === 'test' ? env.TEST_DATABASE_URL : env.DATABASE_URL
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME)
+const usesPooler =
+  connectionString.includes('-pooler.') ||
+  connectionString.includes('pgbouncer=true') ||
+  connectionString.includes(':6543/')
 
 export const pgClient = postgres(connectionString, {
-  max: env.NODE_ENV === 'test' ? 5 : 15,
-  idle_timeout: 20,
+  max: env.NODE_ENV === 'test' ? 5 : isServerless ? 3 : 15,
+  idle_timeout: isServerless ? 5 : 20,
   connect_timeout: 10,
+  prepare: !usesPooler,
 })
 
 export const db = drizzle(pgClient, { schema })

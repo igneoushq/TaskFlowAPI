@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from '@rsbuild/core'
 import { pluginReact } from '@rsbuild/plugin-react'
 import { tanstackStart } from '@tanstack/react-start/plugin/rsbuild'
+import { nitro } from 'nitro/rsbuild'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -30,5 +31,13 @@ export default defineConfig({
       ignoreWarnings: [/Can't resolve '@opentelemetry\/api'/],
     },
   },
-  plugins: [pluginReact(), tanstackStart()],
+  plugins: [
+    pluginReact(),
+    tanstackStart({
+      rsbuild: {
+        installDevServerMiddleware: false,
+      },
+    }),
+    nitro(),
+  ],
 })
