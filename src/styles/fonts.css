@@ -1,0 +1,50 @@
+/* === Anthropic Serif (Variable: wght 300..800, opsz 16..48) === */
+@font-face {
+  font-family: "Anthropic Serif";
+  src: url("/fonts/AnthropicSerif_Roman_Web-s.p.0twp0vwi-lncj.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anthropic Serif";
+  src: url("/fonts/AnthropicSerif_Italic_Web-s.p.1fjksu1uimpf3.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* === Anthropic Sans (Variable: wght 300..800, opsz 16..48) === */
+@font-face {
+  font-family: "Anthropic Sans";
+  src: url("/fonts/AnthropicSans_Roman_Web-s.p.1e3n6bt4oqimz.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anthropic Sans";
+  src: url("/fonts/AnthropicSans_Italic_Web-s.p.212cqpul8-axk.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* === Anthropic Mono (Variable: wght 300..800) === */
+@font-face {
+  font-family: "Anthropic Mono";
+  src: url("/fonts/AnthropicMono_Roman_Web-s.p.16xhthj2n-pap.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anthropic Mono";
+  src: url("/fonts/AnthropicMono_Italic_Web-s.p.0x1wr-4z1xgw3.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
