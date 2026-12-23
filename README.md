@@ -50,6 +50,7 @@
 - [Testing & Verification](#testing--verification)
 - [Deployment (Vercel)](#deployment-vercel)
 - [Additional Documentation](#additional-documentation)
+- [License](#license)
 
 ---
 
@@ -534,3 +535,10 @@ This project is pre-configured for **Vercel** via `vercel.json` (`"framework": "
 
 - [Product Requirements Document (`PRD.md`)](./PRD.md) — Full product specification, architecture decisions, and acceptance criteria.
 - [Design System & Visual Guidelines (`docs/design.md`)](./docs/design.md) — Editorial Warmth typography, color tokens, and layout specifications for the Developer Portal and Scalar docs.
+- [Security Policy (`SECURITY.md`)](./SECURITY.md) — Vulnerability disclosure process, built-in security controls, and production hardening checklist.
+
+---
+
+## License
+
+Licensed under the [MIT License](./LICENSE) © 2026 **Igneous Labs**.
